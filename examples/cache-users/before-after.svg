@@ -3,53 +3,53 @@
   <rect width="100%" height="100%" fill="#ffffff"/>
   <text x="36" y="46" font-size="28" font-weight="700" fill="#111827">Cache GET /users/:id responses for 30 seconds</text>
   <text x="36" y="74" font-size="15" fill="#4b5563">procedure</text>
-  <text x="36" y="96" font-size="13" fill="#4b5563">色だけに頼らず、追加・削除・変更・そのまま も書く</text>
+  <text x="36" y="96" font-size="13" fill="#4b5563">Do not rely on color alone; also label Added / Removed / Changed / Unchanged</text>
       <rect x="36" y="108" width="22" height="22" rx="5" fill="#f3f4f6" stroke="#9ca3af"/>
-      <text x="66" y="124" font-size="15" fill="#111827">そのまま</text>
+      <text x="66" y="124" font-size="15" fill="#111827">Unchanged</text>
     
-      <rect x="166" y="108" width="22" height="22" rx="5" fill="#dcfce7" stroke="#16a34a"/>
-      <text x="196" y="124" font-size="15" fill="#111827">追加</text>
+      <rect x="204" y="108" width="22" height="22" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="234" y="124" font-size="15" fill="#111827">Added</text>
     
-      <rect x="296" y="108" width="22" height="22" rx="5" fill="#fee2e2" stroke="#dc2626"/>
-      <text x="326" y="124" font-size="15" fill="#111827">削除</text>
+      <rect x="372" y="108" width="22" height="22" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="402" y="124" font-size="15" fill="#111827">Removed</text>
     
-      <rect x="426" y="108" width="22" height="22" rx="5" fill="#fef9c3" stroke="#ca8a04"/>
-      <text x="456" y="124" font-size="15" fill="#111827">変更</text>
+      <rect x="540" y="108" width="22" height="22" rx="5" fill="#fef9c3" stroke="#ca8a04"/>
+      <text x="570" y="124" font-size="15" fill="#111827">Changed</text>
     
   <rect x="36" y="174" width="750" height="36" rx="8" fill="#f8fafc"/>
   <rect x="814" y="174" width="750" height="36" rx="8" fill="#f8fafc"/>
-  <text x="52" y="200" font-size="18" font-weight="700" fill="#111827">変更前</text>
-  <text x="830" y="200" font-size="18" font-weight="700" fill="#111827">変更後</text>
+  <text x="52" y="200" font-size="18" font-weight="700" fill="#111827">Before</text>
+  <text x="830" y="200" font-size="18" font-weight="700" fill="#111827">After</text>
   
     <rect x="36" y="226" width="750" height="76" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
     <rect x="36" y="226" width="8" height="76" rx="4" fill="#9ca3af"/>
     <text x="58" y="258" font-size="20" font-weight="700" fill="#111827">Browser</text>
-    <rect x="668" y="240" width="102" height="26" rx="13" fill="#6b7280"/>
-    <text x="719" y="258" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">そのまま</text>
+    <rect x="658" y="240" width="112" height="26" rx="13" fill="#6b7280"/>
+    <text x="714" y="258" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Unchanged</text>
     <text x="58" y="284" font-size="14" fill="#374151">GET /users/:id</text>
   
 
     <rect x="814" y="226" width="750" height="76" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
     <rect x="814" y="226" width="8" height="76" rx="4" fill="#9ca3af"/>
     <text x="836" y="258" font-size="20" font-weight="700" fill="#111827">Browser</text>
-    <rect x="1446" y="240" width="102" height="26" rx="13" fill="#6b7280"/>
-    <text x="1497" y="258" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">そのまま</text>
+    <rect x="1436" y="240" width="112" height="26" rx="13" fill="#6b7280"/>
+    <text x="1492" y="258" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Unchanged</text>
     <text x="836" y="284" font-size="14" fill="#374151">GET /users/:id</text>
   
 
     <rect x="36" y="318" width="750" height="76" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
     <rect x="36" y="318" width="8" height="76" rx="4" fill="#9ca3af"/>
     <text x="58" y="350" font-size="20" font-weight="700" fill="#111827">getUser</text>
-    <rect x="668" y="332" width="102" height="26" rx="13" fill="#6b7280"/>
-    <text x="719" y="350" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">そのまま</text>
+    <rect x="658" y="332" width="112" height="26" rx="13" fill="#6b7280"/>
+    <text x="714" y="350" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Unchanged</text>
     <text x="58" y="376" font-size="14" fill="#374151">SELECT from users</text>
   
 
     <rect x="814" y="318" width="750" height="76" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
     <rect x="814" y="318" width="8" height="76" rx="4" fill="#ca8a04"/>
     <text x="836" y="350" font-size="20" font-weight="700" fill="#111827">getUser</text>
-    <rect x="1446" y="332" width="102" height="26" rx="13" fill="#a16207"/>
-    <text x="1497" y="350" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">変更</text>
+    <rect x="1436" y="332" width="112" height="26" rx="13" fill="#a16207"/>
+    <text x="1492" y="350" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Changed</text>
     <text x="836" y="376" font-size="14" fill="#713f12">cache.get</text>
   
 
@@ -60,24 +60,24 @@
     <rect x="814" y="410" width="750" height="76" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
     <rect x="814" y="410" width="8" height="76" rx="4" fill="#16a34a"/>
     <text x="836" y="442" font-size="20" font-weight="700" fill="#111827">cache.get</text>
-    <rect x="1446" y="424" width="102" height="26" rx="13" fill="#15803d"/>
-    <text x="1497" y="442" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">追加</text>
+    <rect x="1436" y="424" width="112" height="26" rx="13" fill="#15803d"/>
+    <text x="1492" y="442" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Added</text>
     <text x="836" y="468" font-size="14" fill="#14532d">on hit, skip users</text>
   
 
     <rect x="36" y="502" width="750" height="76" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
     <rect x="36" y="502" width="8" height="76" rx="4" fill="#9ca3af"/>
     <text x="58" y="534" font-size="20" font-weight="700" fill="#111827">users</text>
-    <rect x="668" y="516" width="102" height="26" rx="13" fill="#6b7280"/>
-    <text x="719" y="534" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">そのまま</text>
+    <rect x="658" y="516" width="112" height="26" rx="13" fill="#6b7280"/>
+    <text x="714" y="534" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Unchanged</text>
     <text x="58" y="560" font-size="14" fill="#374151">SELECT from users</text>
   
 
     <rect x="814" y="502" width="750" height="76" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
     <rect x="814" y="502" width="8" height="76" rx="4" fill="#ca8a04"/>
     <text x="836" y="534" font-size="20" font-weight="700" fill="#111827">users</text>
-    <rect x="1446" y="516" width="102" height="26" rx="13" fill="#a16207"/>
-    <text x="1497" y="534" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">変更</text>
+    <rect x="1436" y="516" width="112" height="26" rx="13" fill="#a16207"/>
+    <text x="1492" y="534" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Changed</text>
     <text x="836" y="560" font-size="14" fill="#713f12">SELECT from users</text>
   
 
@@ -88,25 +88,25 @@
     <rect x="814" y="594" width="750" height="76" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
     <rect x="814" y="594" width="8" height="76" rx="4" fill="#16a34a"/>
     <text x="836" y="626" font-size="20" font-weight="700" fill="#111827">cache.set</text>
-    <rect x="1446" y="608" width="102" height="26" rx="13" fill="#15803d"/>
-    <text x="1497" y="626" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">追加</text>
+    <rect x="1436" y="608" width="112" height="26" rx="13" fill="#15803d"/>
+    <text x="1492" y="626" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Added</text>
     <text x="836" y="652" font-size="14" fill="#14532d">cache for 30 seconds</text>
   
 
     <rect x="36" y="686" width="750" height="76" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
     <rect x="36" y="686" width="8" height="76" rx="4" fill="#9ca3af"/>
     <text x="58" y="718" font-size="20" font-weight="700" fill="#111827">200 JSON</text>
-    <rect x="668" y="700" width="102" height="26" rx="13" fill="#6b7280"/>
-    <text x="719" y="718" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">そのまま</text>
+    <rect x="658" y="700" width="112" height="26" rx="13" fill="#6b7280"/>
+    <text x="714" y="718" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Unchanged</text>
     <text x="58" y="744" font-size="14" fill="#374151">return 200 JSON</text>
   
 
     <rect x="814" y="686" width="750" height="76" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
     <rect x="814" y="686" width="8" height="76" rx="4" fill="#9ca3af"/>
     <text x="836" y="718" font-size="20" font-weight="700" fill="#111827">200 JSON</text>
-    <rect x="1446" y="700" width="102" height="26" rx="13" fill="#6b7280"/>
-    <text x="1497" y="718" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">そのまま</text>
+    <rect x="1436" y="700" width="112" height="26" rx="13" fill="#6b7280"/>
+    <text x="1492" y="718" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Unchanged</text>
     <text x="836" y="744" font-size="14" fill="#374151">return 200 JSON</text>
   
-  <text x="36" y="798" font-size="14" font-weight="700" fill="#111827">根拠ファイル</text><text x="36" y="820" font-size="14" fill="#4b5563">api.ts</text><text x="36" y="840" font-size="14" fill="#4b5563">cache.ts</text>
+  <text x="36" y="798" font-size="14" font-weight="700" fill="#111827">Evidence files</text><text x="36" y="820" font-size="14" fill="#4b5563">api.ts</text><text x="36" y="840" font-size="14" fill="#4b5563">cache.ts</text>
 </svg>

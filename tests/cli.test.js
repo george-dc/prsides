@@ -25,7 +25,7 @@ test("sample diff with diagram JSON writes a left/right PNG", () => {
     "--out",
     out,
     "--lang",
-    "ja",
+    "en",
   ]);
   assert.equal(result.status, 0, result.stderr);
   const png = path.join(out, "before-after.png");
@@ -37,18 +37,18 @@ test("sample diff with diagram JSON writes a left/right PNG", () => {
   assert.equal(bytes[3], 0x47);
   assert.match(result.stdout, /api\.ts/);
   const svg = readFileSync(path.join(out, "before-after.svg"), "utf8");
-  assert.match(svg, /変更前/);
-  assert.match(svg, /変更後/);
-  assert.match(svg, /追加/);
-  assert.match(svg, /変更/);
-  assert.match(svg, /そのまま/);
-  assert.match(svg, /削除/);
-  assert.match(svg, /色だけに頼らず、追加・削除・変更・そのまま も書く/);
+  assert.match(svg, /Before/);
+  assert.match(svg, /After/);
+  assert.match(svg, /Added/);
+  assert.match(svg, /Changed/);
+  assert.match(svg, /Unchanged/);
+  assert.match(svg, /Removed/);
+  assert.match(svg, /Do not rely on color alone; also label Added \/ Removed \/ Changed \/ Unchanged/);
   assert.match(svg, /cache\.get/);
   assert.match(svg, /cache\.set/);
   assert.match(svg, /cache for 30 seconds/);
   assert.match(svg, /getUser/);
-  assert.doesNotMatch(svg, /なし/);
+  assert.doesNotMatch(svg, /なし|追加|削除|変更|そのまま|変更前|変更後/);
   const leftNames = [...svg.matchAll(/font-size="20" font-weight="700"[^>]*>([^<]+)</g)].map((match) => match[1]);
   assert.deepEqual(leftNames.filter((_, index) => index % 2 === 0), leftNames.filter((_, index) => index % 2 === 1));
 });
@@ -71,10 +71,10 @@ test("sample diff without JSON still writes a PNG", () => {
 });
 
 test("lockfile-only diffs are not diagrammed", () => {
-  const result = run(["--diff", path.join("tests", "fixtures", "lockfile.diff"), "--lang", "ja"]);
+  const result = run(["--diff", path.join("tests", "fixtures", "lockfile.diff"), "--lang", "en"]);
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /この変更は一枚図にできない/);
-  assert.match(result.stdout, /lockfile/);
+  assert.match(result.stdout, /This change cannot be shown as a one-page diagram/);
+  assert.match(result.stdout, /Lockfile-only change/);
 });
 
 test("nodes missing from the diff are dropped", () => {

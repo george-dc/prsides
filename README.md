@@ -21,7 +21,7 @@ node dist/cli.js
 Sample diff:
 
 ```bash
-node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json --title "Cache GET /users/:id responses for 30 seconds" --lang ja
+node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json --title "Cache GET /users/:id responses for 30 seconds" --lang en
 ```
 
 GitHub PR:
@@ -30,7 +30,7 @@ GitHub PR:
 node dist/cli.js https://github.com/owner/repo/pull/123
 ```
 
-`--lang ja` or `--lang en` overrides the runtime locale. The CLI writes PNG, SVG, HTML, and the evidence file list.
+The CLI writes English labels, plus PNG, SVG, HTML, and the evidence file list.
 
 The agent skill reads the diff, writes diagram JSON, and asks this CLI to render it.
 
@@ -42,4 +42,4 @@ The agent skill reads the diff, writes diagram JSON, and asks this CLI to render
 - Formatting only
 - Small fixes with no structural change
 
-Those cases return 「この変更は一枚図にできない」 or the English equivalent, with the reason.
+Those cases return `This change cannot be shown as a one-page diagram`, with the reason.

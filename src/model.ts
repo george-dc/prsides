@@ -89,9 +89,8 @@ export function isKind(value: unknown): value is DiagramKind {
 }
 
 export function detectLang(explicit?: string): Lang {
-  if (explicit === "ja" || explicit === "en") return explicit;
-  const locale = `${process.env.LC_ALL ?? ""} ${process.env.LC_MESSAGES ?? ""} ${process.env.LANG ?? ""}`.toLowerCase();
-  return locale.includes("ja") ? "ja" : "en";
+  if (explicit === "ja") return "ja";
+  return "en";
 }
 
 export function statusLabel(status: Status, lang: Lang): string {

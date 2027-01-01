@@ -15,7 +15,7 @@ Show a pull request as a before/after diagram on one image. Left is before, righ
 
 ## Do not diagram
 
-If the change is only one of these, do not invent a diagram. Reply with 「この変更は一枚図にできない」 or `This change cannot be shown as a one-page diagram` and the reason:
+If the change is only one of these, do not invent a diagram. Reply with `This change cannot be shown as a one-page diagram` and the reason:
 
 - Dependency updates only
 - Typos, wording, or comments only
@@ -40,7 +40,7 @@ If the change is only one of these, do not invent a diagram. Reply with 「こ�
 7. Render with the CLI. Do not ask an image model to draw text.
 
 ```bash
-npx prsides --diff change.diff --diagram diagram.json --out prsides-out --lang ja
+npx prsides --diff change.diff --diagram diagram.json --out prsides-out --lang en
 ```
 
 From this repository:
@@ -48,7 +48,7 @@ From this repository:
 ```bash
 npm install
 npm run build
-node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json --title "Cache GET /users/:id responses for 30 seconds" --out examples/cache-users --lang ja --basename before-after
+node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json --title "Cache GET /users/:id responses for 30 seconds" --out examples/cache-users --lang en --basename before-after
 ```
 
 ## Diagram JSON
@@ -82,14 +82,14 @@ Rules the CLI enforces:
 - Keep at most 5 evidence files
 - Left/right rows stay aligned by `order`
 - Status is `unchanged` | `added` | `removed` | `changed`
-- Labels are 「そのまま」「追加」「削除」「変更」 or Unchanged / Added / Removed / Changed
+- Labels are Unchanged / Added / Removed / Changed
 
 ## Colors and labels
 
-- Gray + そのまま / Unchanged
-- Green + 追加 / Added
-- Red + 削除 / Removed
-- Yellow + 変更 / Changed
+- Gray + Unchanged
+- Green + Added
+- Red + Removed
+- Yellow + Changed
 
 Do not rely on color alone.
 

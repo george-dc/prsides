@@ -16,7 +16,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test tests/*.test.js",
     "prsides": "node dist/cli.js",
-    "sample": "npm run build && node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json --title \"Cache GET /users/:id responses for 30 seconds\" --out examples/cache-users --lang ja --basename before-after"
+    "sample": "npm run build && node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json --title \"Cache GET /users/:id responses for 30 seconds\" --out examples/cache-users --lang en --basename before-after"
   },
   "engines": {
     "node": ">=18"

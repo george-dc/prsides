@@ -114,8 +114,8 @@ function renderCell(
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${colors.fill}" stroke="${colors.stroke}" stroke-width="2"/>
     <rect x="${x}" y="${y}" width="8" height="${h}" rx="4" fill="${colors.stroke}"/>
     <text x="${x + 22}" y="${y + 32}" font-size="20" font-weight="700" fill="${COLORS.ink}">${esc(name)}</text>
-    <rect x="${x + w - 118}" y="${y + 14}" width="102" height="26" rx="13" fill="${colors.chip}"/>
-    <text x="${x + w - 67}" y="${y + 32}" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">${esc(label)}</text>
+    <rect x="${x + w - 128}" y="${y + 14}" width="112" height="26" rx="13" fill="${colors.chip}"/>
+    <text x="${x + w - 72}" y="${y + 32}" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">${esc(label)}</text>
     ${detail
       .map(
         (line, index) =>
@@ -139,7 +139,7 @@ function renderLegend(lang: Lang, y: number): string {
       <rect x="${x}" y="${y + 12}" width="22" height="22" rx="5" fill="${colors.fill}" stroke="${colors.stroke}"/>
       <text x="${x + 30}" y="${y + 28}" font-size="15" fill="${COLORS.ink}">${esc(label)}</text>
     `);
-    x += lang === "ja" ? 130 : 150;
+    x += lang === "ja" ? 130 : 168;
   }
   return parts.join("");
 }

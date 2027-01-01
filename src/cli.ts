@@ -38,30 +38,7 @@ interface Args {
   target?: string;
 }
 
-function printHelp(lang: Lang): void {
-  if (lang === "ja") {
-    console.log(`prsides — PR を1枚の前後図にする
-
-使い方:
-  prsides
-  prsides --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json
-  prsides https://github.com/owner/repo/pull/123
-
-オプション:
-  --diff <path>       差分ファイル
-  --diagram <path>    エージェントが書いた図 JSON
-  --out <dir>         出力先 (既定: prsides-out)
-  --basename <name>   出力ファイル名 (既定: before-after)
-  --title <text>      図のタイトル
-  --base <ref>        比較元
-  --head <ref>        比較先
-  --lang ja|en        表示言語
-  --collect           差分だけ出す
-  --json              図 JSON を出す
-  --help              この説明
-`);
-    return;
-  }
+function printHelp(_lang: Lang): void {
   console.log(`prsides — Show a pull request as a before/after diagram on one image.
 
 Usage:
@@ -77,7 +54,7 @@ Options:
   --title <text>      Diagram title
   --base <ref>        Base ref
   --head <ref>        Head ref
-  --lang ja|en        Output language
+  --lang en           Output language (English)
   --collect           Print the collected diff
   --json              Print diagram JSON
   --help              Show this help
