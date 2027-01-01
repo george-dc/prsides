@@ -68,16 +68,14 @@ function copy(lang: Lang) {
         after: "変更後",
         evidence: "根拠ファイル",
         notes: "描けなかった関係",
-        absent: "なし",
-        legend: "色だけに頼らず、ラベルでも示します",
+        legend: "色だけに頼らず、追加・削除・変更・そのまま も書く",
       }
     : {
         before: "Before",
         after: "After",
         evidence: "Evidence files",
         notes: "Relationships not drawn",
-        absent: "None",
-        legend: "Labels are shown in addition to color",
+        legend: "Do not rely on color alone; also label Added / Removed / Changed / Unchanged",
       };
 }
 
@@ -102,13 +100,11 @@ function renderCell(
   name: string,
   side: SideCell,
   lang: Lang,
-  absentLabel: string,
 ): string {
   if (!side.present) {
     return `
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-dasharray="6 5"/>
-      <text x="${x + 18}" y="${y + 36}" font-size="18" fill="#9ca3af">${esc(absentLabel)}</text>
-      <text x="${x + 18}" y="${y + 62}" font-size="15" fill="#9ca3af">${esc(name)}</text>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fafafa" stroke="#d1d5db" stroke-dasharray="6 5"/>
+      <text x="${x + 22}" y="${y + 32}" font-size="20" font-weight="700" fill="#9ca3af">${esc(name)}</text>
     `;
   }
   const colors = palette(side.status);
@@ -196,14 +192,14 @@ export function renderSvg(diagram: Diagram): { svg: string; width: number; heigh
       const afterSide: SideCell = field.after
         ? { present: true, status: field.after.status, detail: field.after.type }
         : { present: false, status: "unchanged" };
-      rows.push(renderCell(leftX, y, colW, 44, field.name, beforeSide, diagram.lang, labels.absent));
-      rows.push(renderCell(rightX, y, colW, 44, field.name, afterSide, diagram.lang, labels.absent));
+      rows.push(renderCell(leftX, y, colW, 44, field.name, beforeSide, diagram.lang));
+      rows.push(renderCell(rightX, y, colW, 44, field.name, afterSide, diagram.lang));
     });
   } else {
     diagram.nodes.forEach((node: DiagramNode, index: number) => {
       const y = bodyTop + index * ROW_H;
-      rows.push(renderCell(leftX, y + 8, colW, ROW_H - 16, node.name, node.before, diagram.lang, labels.absent));
-      rows.push(renderCell(rightX, y + 8, colW, ROW_H - 16, node.name, node.after, diagram.lang, labels.absent));
+      rows.push(renderCell(leftX, y + 8, colW, ROW_H - 16, node.name, node.before, diagram.lang));
+      rows.push(renderCell(rightX, y + 8, colW, ROW_H - 16, node.name, node.after, diagram.lang));
     });
   }
 

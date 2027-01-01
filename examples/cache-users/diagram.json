@@ -47,7 +47,7 @@
       "order": 4,
       "evidence": ["api.ts", "cache.ts"],
       "before": { "present": false, "status": "unchanged" },
-      "after": { "present": true, "status": "added", "detail": "cache.set 30" }
+      "after": { "present": true, "status": "added", "detail": "cache for 30 seconds" }
     },
     {
       "id": "ok",
