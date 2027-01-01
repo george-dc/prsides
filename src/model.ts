@@ -47,6 +47,7 @@ export interface SchemaField {
 export interface Diagram {
   version: 1;
   title: string;
+  summary?: string;
   kind: DiagramKind;
   kinds: DiagramKind[];
   lang: Lang;
@@ -229,6 +230,7 @@ export function parseDiagram(input: unknown, lang: Lang): Diagram {
     throw new Error(lang === "ja" ? "図 JSON がオブジェクトではありません。" : "Diagram JSON is not an object.");
   }
   const title = asString(rec.title)?.trim() || (lang === "ja" ? "変更の前後" : "Before and after");
+  const summary = asString(rec.summary)?.trim();
   const kind = isKind(rec.kind) ? rec.kind : "procedure";
   const kindsRaw = Array.isArray(rec.kinds) ? rec.kinds.filter(isKind) : [kind];
   const kinds = (kindsRaw.length > 0 ? kindsRaw : [kind]).slice(0, 2);
@@ -243,6 +245,7 @@ export function parseDiagram(input: unknown, lang: Lang): Diagram {
   const diagram: Diagram = {
     version: 1,
     title,
+    summary: summary || undefined,
     kind: kinds[0] ?? kind,
     kinds,
     lang: rec.lang === "ja" || rec.lang === "en" ? rec.lang : lang,
@@ -364,9 +367,16 @@ export function groundDiagram(diagram: Diagram, corpus: GroundingCorpus, diffFil
     }
   }
 
+  let summary = diagram.summary;
+  if (summary && !nameAppears(summary, text) && !detailLooksDescriptive(summary, text)) {
+    issues.push({ level: "drop", message: "Dropped summary not found in the diff or surrounding code." });
+    summary = undefined;
+  }
+
   return {
     diagram: {
       ...diagram,
+      summary,
       evidence,
       nodes,
       edges,
@@ -393,13 +403,16 @@ function keepField(field: SchemaField, text: string, knownFiles: string[], issue
 }
 
 function detailLooksDescriptive(detail: string, text: string): boolean {
-  const tokens = detail.split(/[^A-Za-z0-9_./:-]+/).filter((token) => token.length >= 3);
+  const tokens = detail
+    .split(/[^A-Za-z0-9_./:-]+/)
+    .map((token) => token.replace(/^[.:/-]+|[.:/-]+$/g, ""))
+    .filter((token) => token.length >= 3);
   if (tokens.length === 0) return true;
   return tokens.every((token) => text.includes(token) || isCommonWord(token));
 }
 
 function isCommonWord(token: string): boolean {
-  return /^(the|and|for|from|with|hit|miss|skip|return|returns|always|first|only|json|http)$/i.test(token);
+  return /^(the|and|for|from|with|hit|miss|skip|return|returns|always|first|only|json|http|seconds|table|row|read|cached|store)$/i.test(token);
 }
 
 function unique(values: string[]): string[] {

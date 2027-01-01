@@ -1,6 +1,7 @@
 {
   "version": 1,
   "title": "Cache GET /users/:id responses for 30 seconds",
+  "summary": "On a cache hit, skip users. On a miss, SELECT from users and cache for 30 seconds.",
   "kind": "procedure",
   "kinds": ["procedure"],
   "evidence": [
@@ -23,7 +24,7 @@
       "order": 1,
       "evidence": ["api.ts"],
       "before": { "present": true, "status": "unchanged", "detail": "SELECT from users" },
-      "after": { "present": true, "status": "changed", "detail": "cache.get" }
+      "after": { "present": true, "status": "changed", "detail": "cache.get first" }
     },
     {
       "id": "cache.get",
@@ -31,7 +32,7 @@
       "order": 2,
       "evidence": ["api.ts", "cache.ts"],
       "before": { "present": false, "status": "unchanged" },
-      "after": { "present": true, "status": "added", "detail": "on hit, skip users" }
+      "after": { "present": true, "status": "added", "detail": "Hit: skip users, return cached JSON" }
     },
     {
       "id": "users",
@@ -39,7 +40,7 @@
       "order": 3,
       "evidence": ["api.ts"],
       "before": { "present": true, "status": "unchanged", "detail": "SELECT from users" },
-      "after": { "present": true, "status": "changed", "detail": "SELECT from users" }
+      "after": { "present": true, "status": "changed", "detail": "SELECT from users on miss only" }
     },
     {
       "id": "cache.set",
@@ -47,7 +48,7 @@
       "order": 4,
       "evidence": ["api.ts", "cache.ts"],
       "before": { "present": false, "status": "unchanged" },
-      "after": { "present": true, "status": "added", "detail": "cache for 30 seconds" }
+      "after": { "present": true, "status": "added", "detail": "Store the row for 30 seconds" }
     },
     {
       "id": "ok",
