@@ -43,14 +43,16 @@ test("sample diff with diagram JSON writes a left/right PNG", () => {
   assert.match(svg, /Changed/);
   assert.match(svg, /Unchanged/);
   assert.match(svg, /Removed/);
-  assert.match(svg, /Do not rely on color alone; also label Added \/ Removed \/ Changed \/ Unchanged/);
+  assert.match(svg, /Color is not enough\. Each box also says Added, Removed, Changed, or Unchanged\./);
   assert.match(svg, /cache\.get/);
   assert.match(svg, /cache\.set/);
-  assert.match(svg, /cache for 30 seconds/);
+  assert.match(svg, /30 seconds/);
   assert.match(svg, /getUser/);
+  assert.match(svg, /#0e1116/);
   assert.doesNotMatch(svg, /なし|追加|削除|変更|そのまま|変更前|変更後/);
-  const leftNames = [...svg.matchAll(/font-size="20" font-weight="700"[^>]*>([^<]+)</g)].map((match) => match[1]);
-  assert.deepEqual(leftNames.filter((_, index) => index % 2 === 0), leftNames.filter((_, index) => index % 2 === 1));
+  const beforeNames = [...svg.matchAll(/data-name="([^"]+)" data-side="before"/g)].map((match) => match[1]);
+  const afterNames = [...svg.matchAll(/data-name="([^"]+)" data-side="after"/g)].map((match) => match[1]);
+  assert.deepEqual(beforeNames, afterNames);
 });
 
 test("sample diff without JSON still writes a PNG", () => {
@@ -66,7 +68,7 @@ test("sample diff without JSON still writes a PNG", () => {
   assert.equal(result.status, 0, result.stderr + result.stdout);
   assert.equal(existsSync(path.join(out, "before-after.png")), true);
   const svg = readFileSync(path.join(out, "before-after.svg"), "utf8");
-  assert.match(svg, /Do not rely on color alone; also label Added \/ Removed \/ Changed \/ Unchanged/);
+  assert.match(svg, /Color is not enough\. Each box also says Added, Removed, Changed, or Unchanged\./);
   assert.doesNotMatch(svg, />None</);
 });
 

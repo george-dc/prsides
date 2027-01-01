@@ -57,6 +57,7 @@ node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cach
 {
   "version": 1,
   "title": "PR title or one-sentence summary",
+  "summary": "One sentence on what changed, using only names from the diff",
   "kind": "procedure",
   "kinds": ["procedure"],
   "evidence": ["api.ts", "cache.ts"],
@@ -86,7 +87,9 @@ Rules the CLI enforces:
 
 ## Colors and labels
 
-- Gray + Unchanged
+The diagram uses a dark background.
+
+- Muted gray + Unchanged
 - Green + Added
 - Red + Removed
 - Yellow + Changed
