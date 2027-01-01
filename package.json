@@ -1,0 +1,32 @@
+{
+  "name": "prsides",
+  "version": "0.1.0",
+  "description": "Show a pull request as a before/after diagram on one image.",
+  "type": "module",
+  "bin": {
+    "prsides": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.js",
+    "prsides": "node dist/cli.js",
+    "sample": "npm run build && node dist/cli.js --diff examples/cache-users/sample.diff --diagram examples/cache-users/diagram.json --title \"Cache GET /users/:id responses for 30 seconds\" --out examples/cache-users --lang ja --basename before-after"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

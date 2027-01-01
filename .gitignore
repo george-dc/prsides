@@ -1,0 +1,8 @@
+node_modules/
+dist/
+prsides-out/
+*.log
+.DS_Store
+coverage/
+.env
+.env.*

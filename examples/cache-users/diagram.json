@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "title": "Cache GET /users/:id responses for 30 seconds",
+  "kind": "procedure",
+  "kinds": ["procedure"],
+  "evidence": [
+    "api.ts",
+    "cache.ts"
+  ],
+  "notes": [],
+  "nodes": [
+    {
+      "id": "browser",
+      "name": "Browser",
+      "order": 0,
+      "evidence": ["api.ts"],
+      "before": { "present": true, "status": "unchanged", "detail": "GET /users/:id" },
+      "after": { "present": true, "status": "unchanged", "detail": "GET /users/:id" }
+    },
+    {
+      "id": "getUser",
+      "name": "getUser",
+      "order": 1,
+      "evidence": ["api.ts"],
+      "before": { "present": true, "status": "unchanged", "detail": "SELECT from users" },
+      "after": { "present": true, "status": "changed", "detail": "cache.get" }
+    },
+    {
+      "id": "cache.get",
+      "name": "cache.get",
+      "order": 2,
+      "evidence": ["api.ts", "cache.ts"],
+      "before": { "present": false, "status": "unchanged" },
+      "after": { "present": true, "status": "added", "detail": "on hit, skip users" }
+    },
+    {
+      "id": "users",
+      "name": "users",
+      "order": 3,
+      "evidence": ["api.ts"],
+      "before": { "present": true, "status": "unchanged", "detail": "SELECT from users" },
+      "after": { "present": true, "status": "changed", "detail": "SELECT from users" }
+    },
+    {
+      "id": "cache.set",
+      "name": "cache.set",
+      "order": 4,
+      "evidence": ["api.ts", "cache.ts"],
+      "before": { "present": false, "status": "unchanged" },
+      "after": { "present": true, "status": "added", "detail": "cache.set 30" }
+    },
+    {
+      "id": "ok",
+      "name": "200 JSON",
+      "order": 5,
+      "evidence": ["api.ts"],
+      "before": { "present": true, "status": "unchanged", "detail": "return 200 JSON" },
+      "after": { "present": true, "status": "unchanged", "detail": "return 200 JSON" }
+    }
+  ],
+  "edges": []
+}
