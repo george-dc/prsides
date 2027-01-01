@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "Cache GET /users/:id responses for 30 seconds",
+  "kind": "procedure",
+  "evidence": ["api.ts"],
+  "nodes": [
+    {
+      "id": "getUser",
+      "name": "getUser",
+      "order": 0,
+      "evidence": ["api.ts"],
+      "before": { "present": true, "status": "unchanged" },
+      "after": { "present": true, "status": "changed" }
+    },
+    {
+      "id": "invented",
+      "name": "InventedService",
+      "order": 1,
+      "evidence": ["api.ts"],
+      "before": { "present": true, "status": "unchanged" },
+      "after": { "present": true, "status": "added" }
+    }
+  ],
+  "edges": []
+}

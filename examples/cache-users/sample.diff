@@ -1,0 +1,36 @@
+diff --git a/api.ts b/api.ts
+index 1111111..2222222 100644
+--- a/api.ts
++++ b/api.ts
+@@ -1,6 +1,13 @@
+ // Browser sends GET /users/:id
+ export async function getUser(id: string) {
++  const cached = cache.get(`user:${id}`);
++  if (cached) {
++    // on hit, skip users and return 200 JSON
++    return { status: 200, json: cached };
++  }
+   const row = await db.query("SELECT id, name FROM users WHERE id = ?", [id]);
++  // cache GET /users/:id responses for 30 seconds
++  cache.set(`user:${id}`, row, 30);
+   // return 200 JSON
+   return { status: 200, json: row };
+ }
+diff --git a/cache.ts b/cache.ts
+new file mode 100644
+index 0000000..3333333
+--- /dev/null
++++ b/cache.ts
+@@ -0,0 +1,12 @@
++const store = new Map<string, { value: unknown; expires: number }>();
++
++export const cache = {
++  get(key: string) {
++    const hit = store.get(key);
++    if (!hit || hit.expires < Date.now()) return undefined;
++    return hit.value;
++  },
++  set(key: string, value: unknown, ttlSeconds: number) {
++    store.set(key, { value, expires: Date.now() + ttlSeconds * 1000 });
++  },
++};
